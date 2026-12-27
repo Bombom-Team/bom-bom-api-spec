@@ -37,6 +37,9 @@ model MonthlyReportDashboardRequest {
   @minValue(1)
   @extension("x-message", "limit는 1 이상의 값이어야 합니다.")
   limit: int32;
+
+  @doc("뉴스레터 이름을 표시할 언어. 영어 이름이 없으면 원래 이름을 반환합니다.")
+  language?: "ko" | "en" = "ko";
 }
 
 alias MonthlyReportQuery = {
@@ -62,6 +65,10 @@ alias MonthlyReportDashboardQuery = {
   @minValue(1)
   @extension("x-message", "limit는 1 이상의 값이어야 합니다.")
   limit: int32;
+
+  @doc("뉴스레터 이름을 표시할 언어. 영어 이름이 없으면 원래 이름을 반환합니다.")
+  @query
+  language?: "ko" | "en" = "ko";
 };
 
 @doc("읽기 캘린더의 하루 정보")
@@ -134,7 +141,7 @@ model GetReadingDashboardOk {
   @body body: ReadingDashboardResponse;
 }
 
-@doc("잘못된 연·월 파라미터 요청")
+@doc("잘못된 연·월, 조회 개수 또는 언어")
 model GetReadingDashboardBadRequest {
   @statusCode statusCode: 400;
 }

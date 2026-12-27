@@ -118,6 +118,17 @@ paths:
             x-message: limit는 1 이상의 값이어야 합니다.
           x-message: limit는 1 이상의 값이어야 합니다.
           explode: false
+        - name: language
+          in: query
+          required: false
+          description: 뉴스레터 이름을 표시할 언어. 영어 이름이 없으면 원래 이름을 반환합니다.
+          schema:
+            type: string
+            enum:
+              - ko
+              - en
+            default: ko
+          explode: false
       responses:
         '200':
           description: 읽기 대시보드 조회 성공
@@ -126,7 +137,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ReadingDashboardResponse'
         '400':
-          description: 잘못된 연·월 파라미터 요청
+          description: 잘못된 연·월, 조회 개수 또는 언어
         '401':
           description: 인증 실패
       tags:
@@ -210,6 +221,13 @@ components:
           minimum: 1
           description: 자주 읽은 뉴스레터 조회 개수
           x-message: limit는 1 이상의 값이어야 합니다.
+        language:
+          type: string
+          enum:
+            - ko
+            - en
+          description: 뉴스레터 이름을 표시할 언어. 영어 이름이 없으면 원래 이름을 반환합니다.
+          default: ko
       description: 월간 리포트 대시보드 조회 조건
     MonthlyReportRequest:
       type: object
